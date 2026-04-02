@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Grammar — Complete Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface2: #21262d;
+  --surface3: #2d333b;
+  --border: #30363d;
+  --text: #e6edf3;
+  --text-muted: #8b949e;
+  --text-dim: #6e7681;
+  --accent: #58a6ff;
+  --accent2: #3fb950;
+  --accent3: #d2a8ff;
+  --accent4: #ffa657;
+  --accent5: #ff7b72;
+  --accent6: #79c0ff;
+  --pill-bg: #1f6feb33;
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* NAV */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(13,17,23,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  height: 56px;
+}
+
+.nav-logo {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-right: 2rem;
+  white-space: nowrap;
+  letter-spacing: -0.3px;
+}
+
+.nav-tabs {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-tabs::-webkit-scrollbar { display: none; }
+
+.nav-tab {
+  padding: 0 1rem;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s;
+  user-select: none;
+}
+.nav-tab:hover { color: var(--text); }
+.nav-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+.nav-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.6;
+}
+.nav-tab:nth-child(2) .nav-dot { background: var(--accent2); }
+.nav-tab:nth-child(3) .nav-dot { background: var(--accent3); }
+
+/* SECTIONS */
+.section { display: none; }
+.section.active { display: block; }
+
+/* HERO */
+.hero {
+  padding: 3rem 2rem 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--pill-bg);
+  border: 1px solid #1f6feb66;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 1rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.hero h1 {
+  font-size: clamp(28px, 5vw, 42px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -1px;
+  margin-bottom: 0.75rem;
+}
+.hero h1 span { color: var(--accent); }
+.hero p {
+  color: var(--text-muted);
+  font-size: 16px;
+  max-width: 600px;
+}
+
+/* CONTENT WRAPPER */
+.content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 2rem 4rem;
+}
+
+/* SECTION TITLE */
+.section-title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 0.4rem;
+}
+.section-subtitle {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-bottom: 2rem;
+}
+
+/* IDEA BOX */
+.idea-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 1.2rem 1.5rem;
+  margin-bottom: 2rem;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.idea-box strong { color: var(--accent); }
+
+/* PATTERN GRID */
+.pattern-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 2.5rem;
+}
+
+.pattern-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+.pattern-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.pattern-card.p1::before { background: var(--accent); }
+.pattern-card.p2::before { background: var(--accent2); }
+.pattern-card.p3::before { background: var(--accent3); }
+.pattern-card.p4::before { background: var(--accent4); }
+
+.pattern-card:hover { border-color: #58a6ff55; transform: translateY(-2px); }
+.pattern-card.active { border-color: var(--accent); }
+
+.pattern-num {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+.pattern-name {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.pattern-card.p1 .pattern-name { color: var(--accent); }
+.pattern-card.p2 .pattern-name { color: var(--accent2); }
+.pattern-card.p3 .pattern-name { color: var(--accent3); }
+.pattern-card.p4 .pattern-name { color: var(--accent4); }
+
+.pattern-formula {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--surface2);
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin-top: 8px;
+  display: inline-block;
+}
+.pattern-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+/* PATTERN DETAIL */
+.pattern-detail {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  display: none;
+}
+.pattern-detail.visible { display: block; }
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1.2rem;
+}
+.detail-badge {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+.badge-blue { background: #1f6feb33; color: var(--accent); border: 1px solid #1f6feb55; }
+.badge-green { background: #238636AA22; color: var(--accent2); border: 1px solid #23863655; }
+.badge-purple { background: #a371f733; color: var(--accent3); border: 1px solid #a371f755; }
+.badge-orange { background: #fb8f4433; color: var(--accent4); border: 1px solid #fb8f4455; }
+
+/* TENSE ROW */
+.tense-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 1.2rem;
+  flex-wrap: wrap;
+}
+.tense-tab {
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  background: var(--surface2);
+  transition: all 0.15s;
+  user-select: none;
+}
+.tense-tab:hover { border-color: var(--accent); color: var(--text); }
+.tense-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.tense-tab.past.active { background: var(--accent5); border-color: var(--accent5); }
+.tense-tab.present.active { background: var(--accent2); border-color: var(--accent2); }
+.tense-tab.future.active { background: var(--accent4); border-color: var(--accent4); }
+
+.tense-content { display: none; }
+.tense-content.visible { display: block; }
+
+.formula-display {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1.2rem 1.5rem;
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.formula-part {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 6px;
+}
+.formula-fixed { background: #23863622; color: var(--accent2); border: 1px solid #23863644; }
+.formula-var { background: #1f6feb22; color: var(--accent); border: 1px solid #1f6feb44; }
+.formula-sep { color: var(--text-dim); font-size: 18px; }
+.formula-label { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* EXAMPLES TABLE */
+.examples-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin-bottom: 1rem;
+}
+.examples-table th {
+  text-align: left;
+  padding: 8px 12px;
+  background: var(--surface2);
+  color: var(--text-dim);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--border);
+}
+.examples-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.examples-table tr:last-child td { border-bottom: none; }
+.examples-table tr:hover td { background: var(--surface2); }
+.en { color: var(--accent6); font-weight: 500; }
+.es { color: var(--text-muted); font-style: italic; }
+
+/* MASTER TABLE */
+.master-table-wrap {
+  overflow-x: auto;
+  margin-bottom: 2rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+.master-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.master-table th {
+  padding: 10px 14px;
+  background: var(--surface2);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+.master-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.master-table tr:last-child td { border-bottom: none; }
+.master-table tr:hover td { background: var(--surface2); }
+.master-table .pat-label {
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.master-table code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  background: var(--surface2);
+  padding: 2px 7px;
+  border-radius: 4px;
+  color: var(--accent6);
+}
+
+/* DIVIDER */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2.5rem 0;
+}
+
+/* EXERCISES */
+.exercises-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.exercises-title::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 20px;
+  background: var(--accent3);
+  border-radius: 2px;
+}
+.exercises-sub {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin-bottom: 1.5rem;
+}
+
+.exercise-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+.exercise-num {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+.exercise-sentence {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+.exercise-blank {
+  display: inline-block;
+  min-width: 140px;
+  border-bottom: 2px solid var(--accent);
+  color: var(--accent);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  padding: 0 4px;
+}
+.exercise-hint {
+  font-size: 13px;
+  color: var(--text-muted);
+  background: var(--surface2);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  border-left: 2px solid var(--text-dim);
+}
+
+.mc-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+.mc-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.15s;
+  user-select: none;
+  font-family: 'JetBrains Mono', monospace;
+  background: var(--surface2);
+}
+.mc-option:hover { border-color: var(--accent); color: var(--accent); }
+.mc-option.correct { border-color: var(--accent2); background: #23863622; color: var(--accent2); pointer-events: none; }
+.mc-option.wrong { border-color: var(--accent5); background: #ff7b7222; color: var(--accent5); pointer-events: none; }
+.mc-option.revealed { pointer-events: none; }
+
+.mc-letter {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--surface3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  flex-shrink: 0;
+  font-family: 'Outfit', sans-serif;
+}
+
+.reveal-btn {
+  margin-top: 12px;
+  padding: 8px 18px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  border-radius: 20px;
+  font-size: 13px;
+  font-family: 'Outfit', sans-serif;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.reveal-btn:hover { border-color: var(--accent3); color: var(--accent3); }
+
+.answer-reveal {
+  display: none;
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent3);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+}
+.answer-reveal.visible { display: block; }
+.answer-label { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+.answer-text { font-family: 'JetBrains Mono', monospace; color: var(--accent3); font-size: 15px; font-weight: 500; }
+.answer-reason { font-size: 13px; color: var(--text-muted); margin-top: 6px; }
+
+.score-bar {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.score-label { font-size: 13px; color: var(--text-muted); }
+.score-val { font-size: 20px; font-weight: 700; color: var(--accent2); font-family: 'JetBrains Mono', monospace; }
+.reset-btn {
+  margin-left: auto;
+  padding: 6px 16px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  border-radius: 20px;
+  font-size: 12px;
+  font-family: 'Outfit', sans-serif;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.reset-btn:hover { border-color: var(--accent5); color: var(--accent5); }
+
+/* SENTENCE TYPES */
+.type-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 2rem;
+}
+.type-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+.type-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+.type-card.t1::before { background: var(--accent); }
+.type-card.t2::before { background: var(--accent2); }
+.type-card.t3::before { background: var(--accent3); }
+.type-card.t4::before { background: var(--accent4); }
+.type-card:hover { transform: translateY(-2px); border-color: #58a6ff44; }
+.type-card.active { border-color: var(--accent); }
+
+.type-num { font-size: 11px; color: var(--text-dim); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+.type-name { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.type-card.t1 .type-name { color: var(--accent); }
+.type-card.t2 .type-name { color: var(--accent2); }
+.type-card.t3 .type-name { color: var(--accent3); }
+.type-card.t4 .type-name { color: var(--accent4); }
+.type-clauses { font-size: 12px; color: var(--text-muted); }
+
+.type-detail {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  display: none;
+}
+.type-detail.visible { display: block; }
+
+.anatomy-box {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.5rem;
+  margin-bottom: 1rem;
+  font-size: 14px;
+}
+.anatomy-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.clause-box {
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.clause-ind { background: #1f6feb22; color: var(--accent); border: 1px solid #1f6feb44; }
+.clause-dep { background: #a371f722; color: var(--accent3); border: 1px solid #a371f744; }
+.clause-conn { background: var(--surface3); color: var(--accent2); font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 4px 10px; border-radius: 4px; }
+
+.connectors-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.connector-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  background: var(--surface3);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+/* COMPLEX SENTENCE BUILDER */
+.builder-diagram {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 1.5rem;
+}
+.builder-part {
+  flex-shrink: 0;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  text-align: center;
+  min-width: 100px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.builder-part:hover { border-color: var(--accent); }
+.builder-part.active-part { border-color: var(--accent3); background: #a371f711; }
+.bp-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-dim); margin-bottom: 4px; }
+.bp-name { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+.bp-hint { font-size: 11px; color: var(--text-muted); }
+
+.builder-color-1 { border-top: 2px solid var(--accent4); }
+.builder-color-2 { border-top: 2px solid var(--accent); }
+.builder-color-3 { border-top: 2px solid var(--accent2); }
+.builder-color-4 { border-top: 2px solid var(--accent5); }
+.builder-color-5 { border-top: 2px solid var(--accent3); }
+.builder-color-6 { border-top: 2px solid var(--accent6); }
+.builder-color-7 { border-top: 2px solid var(--accent4); }
+
+.part-detail-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.5rem;
+  margin-bottom: 1.5rem;
+  display: none;
+}
+.part-detail-box.visible { display: block; }
+.part-detail-title { font-size: 15px; font-weight: 600; margin-bottom: 6px; color: var(--accent3); }
+.part-detail-def { font-size: 14px; color: var(--text-muted); margin-bottom: 8px; }
+.part-detail-ex {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  padding: 6px 12px;
+  background: var(--surface2);
+  border-radius: var(--radius-sm);
+  color: var(--accent6);
+  display: inline-block;
+}
+
+.built-sentence-display {
+  background: var(--surface2);
+  border: 1px solid var(--accent3);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.7;
+}
+
+.sentence-highlight {
+  display: inline;
+  padding: 1px 5px;
+  border-radius: 4px;
+  margin: 0 1px;
+}
+.sh-time   { background: #fb8f4422; color: var(--accent4); }
+.sh-subj   { background: #1f6feb22; color: var(--accent); }
+.sh-verb   { background: #23863622; color: var(--accent2); }
+.sh-dobj   { background: #ff7b7222; color: var(--accent5); }
+.sh-iobj   { background: #a371f722; color: var(--accent3); }
+.sh-manner { background: #79c0ff22; color: var(--accent6); }
+.sh-place  { background: #fb8f4422; color: var(--accent4); }
+
+/* PROGRESS */
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+.progress-track {
+  flex: 1;
+  height: 4px;
+  background: var(--surface3);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--accent2);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+.progress-text { font-size: 12px; color: var(--text-dim); font-family: 'JetBrains Mono', monospace; }
+
+/* TIPS */
+.tip-box {
+  background: #a371f711;
+  border: 1px solid #a371f733;
+  border-left: 3px solid var(--accent3);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 10px;
+}
+.tip-box strong { color: var(--accent3); }
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-dim);
+  font-size: 12px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 600px) {
+  nav { padding: 0 1rem; }
+  .hero, .content { padding-left: 1rem; padding-right: 1rem; }
+  .pattern-grid { grid-template-columns: 1fr 1fr; }
+  .builder-diagram { gap: 4px; }
+  .builder-part { min-width: 80px; padding: 8px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">ENG Grammar</div>
+  <div class="nav-tabs">
+    <div class="nav-tab active" onclick="switchSection('verb-tenses', this)">
+      <div class="nav-dot"></div> Verb Tenses
+    </div>
+    <div class="nav-tab" onclick="switchSection('sentence-types', this)">
+      <div class="nav-dot"></div> Sentence Types
+    </div>
+    <div class="nav-tab" onclick="switchSection('complex-sentences', this)">
+      <div class="nav-dot"></div> Complex Structure
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════ -->
+<!--  SECTION 1 — VERB TENSES                       -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="verb-tenses" class="section active">
+  <div class="hero">
+    <div class="hero-badge">Part 1</div>
+    <h1>Verb <span>Tenses</span></h1>
+    <p>12 tiempos, 4 patrones. No memorizas: <em>razonas</em>. En cada patrón solo cambia una pieza.</p>
+  </div>
+  <div class="content">
+
+    <div class="idea-box">
+      <strong>La idea central:</strong> No tienes que memorizar 12 fórmulas. Aprende 4 patrones — en cada uno, lo único que cambia es si estás en <strong>pasado</strong>, <strong>presente</strong> o <strong>futuro</strong>.
+    </div>
+
+    <div class="section-title">Los 4 Patrones</div>
+    <div class="section-subtitle">Haz clic en un patrón para ver los 3 tiempos que contiene</div>
+
+    <div class="pattern-grid">
+      <div class="pattern-card p1" onclick="showPattern(1)">
+        <div class="pattern-num">Patrón 1</div>
+        <div class="pattern-name">SIMPLE</div>
+        <div class="pattern-desc">Hechos, hábitos y verdades generales.</div>
+        <div class="pattern-formula">V / V-ed / will+V</div>
+      </div>
+      <div class="pattern-card p2" onclick="showPattern(2)">
+        <div class="pattern-num">Patrón 2</div>
+        <div class="pattern-name">PROGRESSIVE</div>
+        <div class="pattern-desc">Acción EN PROGRESO en un momento.</div>
+        <div class="pattern-formula">be + V-ing</div>
+      </div>
+      <div class="pattern-card p3" onclick="showPattern(3)">
+        <div class="pattern-num">Patrón 3</div>
+        <div class="pattern-name">PERFECT</div>
+        <div class="pattern-desc">Acción COMPLETADA que conecta dos tiempos.</div>
+        <div class="pattern-formula">have + V3</div>
+      </div>
+      <div class="pattern-card p4" onclick="showPattern(4)">
+        <div class="pattern-num">Patrón 4</div>
+        <div class="pattern-name">PERF. + PROG.</div>
+        <div class="pattern-desc">Acción CONTINUA que conecta dos tiempos.</div>
+        <div class="pattern-formula">have + been + V-ing</div>
+      </div>
+    </div>
+
+    <!-- PATTERN DETAILS -->
+    <div id="pd1" class="pattern-detail">
+      <div class="detail-header">
+        <span class="detail-badge badge-blue">Patrón 1 — Simple</span>
+        <span style="font-size:13px;color:var(--text-muted)">Solo el verbo cambia — sin auxiliares extra</span>
+      </div>
+      <div class="idea-box">En español: <em>hablé / hablo / hablaré</em> — el verbo solo, sin "estar" ni "haber".</div>
+      <div class="tense-tabs">
+        <div class="tense-tab past active" onclick="showTense('p1','past',this)">Pasado</div>
+        <div class="tense-tab present" onclick="showTense('p1','present',this)">Presente</div>
+        <div class="tense-tab future" onclick="showTense('p1','future',this)">Futuro</div>
+      </div>
+      <div id="p1-past" class="tense-content visible">
+        <div class="formula-display">
+          <div><div class="formula-label">Fórmula</div><div class="formula-part formula-var">V-ed / V2</div></div>
+          <div class="formula-sep">→</div>
+          <div><div class="formula-label">Ejemplo</div><span style="font-family:monospace;color:var(--accent6)">She worked · She went</span></div>
+        </div>
+        <table class="examples-table">
+          <tr><th>Inglés</th><th>Español</th></tr>
+          <tr><td class="en">She worked all day.</td><td class="es">Ella trabajó todo el día.</td></tr>
+          <tr><td class="en">They didn't go to school.</td><td class="es">Ellos no fueron a la escuela.</td></tr>
+          <tr><td class="en">Did he call you?</td><td class="es">¿Te llamó él?</td></tr>
+        </table>
+        <div class="tip-box"><strong>Truco:</strong> Regulares → añade <code>-ed</code>. Irregulares → el verbo cambia de forma (go→went, eat→ate). No hay auxiliar en positivo.</div>
+      </div>
+      <div id="p1-present" class="tense-content">
+        <div class="formula-display">
+          <div><div class="formula-label">Fórmula</div><div class="formula-part formula-var">V base (+s/es)</div></div>
+          <div class="formula-sep">→</div>
+          <div><div class="formula-label">Ejemplo</div><span style="font-family:monospace;color:var(--accent6)">She works · I work</span></div>
+        </div>
+        <table class="examples-table">
+          <tr><th>Inglés</th><th>Español</th></tr>
+          <tr><td class="en">She works every day.</td><td class="es">Ella trabaja todos los días.</td></tr>
+          <tr><td class="en">They don't go to school.</td><td class="es">Ellos no van a la escuela.</td></tr>
+          <tr><td class="en">Does she like coffee?</td><td class="es">¿A ella le gusta el café?</td></tr>
+        </table>
+        <div class="tip-box"><strong>Truco:</strong> Con <em>he / she / it</em> añade <code>-s</code>. Con <em>I / you / we / they</em> el verbo no cambia.</div>
+      </div>
+      <div id="p1-future" class="tense-content">
+        <div class="formula-display">
+          <div><div class="formula-label">Fórmula</div><div class="formula-part formula-var">will + V base</div></div>
+          <div class="formula-sep">→</div>
+          <div><div class="formula-label">Ejemplo</div><span style="font-family:monospace;color:var(--accent6)">She will work · I will go</span></div>
+        </div>
+        <table class="examples-table">
+          <tr><th>Inglés</th><th>Español</th></tr>
+          <tr><td class="en">She will work tomorrow.</td><td class="es">Ella trabajará mañana.</td></tr>
+          <tr><td class="en">They won't go to school.</td><td class="es">Ellos no irán a la escuela.</td></tr>
+          <tr><td class="en">Will he call you?</td><td class="es">¿Te llamará él?</td></tr>
+        </table>
+        <div class="tip-box"><strong>Truco:</strong> <em>will</em> NO cambia con ningún sujeto. El verbo queda en forma base (sin -s, sin -ed).</div>
+      </div>
+    </div>
+
+    <div id="pd2" class="pattern-detail">
+      <div class="detail-header">
+        <span class="detail-badge badge-green">Patrón 2 — Progressive</span>
+        <span style="font-size:13px;color:var(--text-muted)">Pieza fija: -ing · Pieza variable: el 'be'</span>
+      </div>
+      <div class="idea-box">En español: <em>estaba hablando / estoy hablando / estaré hablando</em> — siempre "estar + gerundio".</div>
+      <div class="tense-tabs">
+        <div class="tense-tab past active" onclick="showTense('p2','past',this)">Pasado</div>
+        <div class="tense-tab present" onclick="showTense('p2','present',this)">Presente</div>
+        <div class="tense-tab future" onclick="showTense('p2','future',this)">Futuro</div>
+      </div>
+      <div id="p2-past" class="tense-content visible">
+        <div class="formula-display">
+          <div><div class="formula-label">Variable</div><div class="formula-part formula-var">was / were</div></div>
+          <div class="formula-sep">+</div>
+          <div><div class="formula-label">Fija siempre</div><div class="formula-part formula-fixed">V-ing</div></div>
+        </div>
+        <table class="examples-table">
+          <tr><th>Inglés</th><th>Español</th></tr>
+          <tr><td class="en">I was eating when you called.</td><td class="es">Estaba comiendo cuando llamaste.</td></tr>
+          <tr><td class="en">They were not watching TV.</td><td class="es">No estaban viendo la TV.</td></tr>
+        </table>
+      </div>
+      <div id="p2-present" class="tense-content">
+        <div class="formula-display">
+          <div><div class="formula-label">Variable</div><div class="formula-part formula-var">am / is / are</div></div>
+          <div class="formula-sep">+</div>
+          <div><div class="formula-label">Fija siempre</div><div class="formula-part formula-fixed">V-ing</div></div>
+        </div>
+        <table class="examples-table">
+          <tr><th>Inglés</th><th>Español</th></tr>
+          <tr><td class="en">I am eating right now.</td><td class="es">Estoy comiendo ahora mismo.</td></tr>
+          <tr><td class="en">They are not watching TV.</td><td class="es">No están viendo la TV.</td></tr>
+        </table>
+      </div>
+      <div id="p2-future" class="tense-content">
+        <div class="formula-display">
+          <div><div class="formula-label">Variable</div><div class="formula-part formula-var">will be</div></div>
+          <div class="formula-sep">+</div>
+          <div><div class="formula-label">Fija siempre</div><div class="formula-part formula-fixed">V-ing</div></div>
+        </div>
+        <table class="examples-table">
+          <tr><th>Inglés</th><th>Español</th></tr>
+          <tr><td class="en">I will be eating at 8pm.</td><td class="es">Estaré comiendo a las 8pm.</td></tr>
+          <tr><td class="en">They will not be watching TV.</td><td class="es">No estarán viendo la TV.</td></tr>
+        </table>
+      </div>
+      <div class="tip-box"><strong>Truco visual:</strong> Si ves <code>-ing</code>, estás en Progressive. La única pregunta es ¿qué 'be' lleva delante?</div>
+    </div>
+
+    <div id="pd3" class="pattern-detail">
+      <div class="detail-header">
+        <span class="detail-badge badge-purple">Patrón 3 — Perfect</span>
+        <span style="font-size:13px;color:var(--text-muted)">Pieza fija: V3 · Pieza variable: el 'have'</span>
+      </div>
+      <div class="idea-box">En español: <em>había hablado / he hablado / habré hablado</em> — siempre "haber + participio". Conecta dos momentos del tiempo.</div>
+      <div class="tense-tabs">
+        <div class="tense-tab past active" onclick="showTense('p3','past',this)">Pasado</div>
+        <div class="tense-tab present" onclick="showTense('p3','present',this)">Presente</div>
+        <div class="tense-tab future" onclick="showTense('p3','future',this)">Futuro</div>
+      </div>
+      <div id="p3-past" class="tense-content visible">
+        <div class="formula-display">
+          <div><div class="formula-label">Variable</div><div class="formula-part formula-var">had</div></div>
+          <div class="formula-sep">+</div>
+          <div><div class="formula-label">Fija siempre</div><div class="formula-part formula-fixed">V3 (participio)</div></div>
+        </div>
+        <table class="examples-table">
+          <tr><th>Inglés</th><th>Español</th></tr>
+          <tr><td class="en">She had left before I arrived.</td><td class="es">Ella ya se había ido antes de que llegara.</td></tr>
+          <tr><td class="en">I had never seen that movie.</td><td class="es">Nunca había visto esa película.</td></tr>
+        </table>
+      </div>
+      <div id="p3-present" class="tense-content">
+        <div class="formula-display">
+          <div><div class="formula-label">Variable</div><div class="formula-part formula-var">have / has</div></div>
+          <div class="formula-sep">+</div>
+          <div><div class="formula-label">Fija siempre</div><div class="formula-part formula-fixed">V3 (participio)</div></div>
+        </div>
+        <table class="examples-table">
+          <tr><th>Inglés</th><th>Español</th></tr>
+          <tr><td class="en">She has left already.</td><td class="es">Ella ya se ha ido.</td></tr>
+          <tr><td class="en">I have never seen that movie.</td><td class="es">Nunca he visto esa película.</td></tr>
+        </table>
+      </div>
+      <div id="p3-future" class="tense-content">
+        <div class="formula-display">
+          <div><div class="formula-label">Variable</div><div class="formula-part formula-var">will have</div></div>
+          <div class="formula-sep">+</div>
+          <div><div class="formula-label">Fija siempre</div><div class="formula-part formula-fixed">V3 (participio)</div></div>
+        </div>
+        <table class="examples-table">
+          <tr><th>Inglés</th><th>Español</th></tr>
+          <tr><td class="en">She will have left by 8pm.</td><td class="es">Ella ya se habrá ido para las 8pm.</td></tr>
+          <tr><td class="en">By next year I will have graduated.</td><td class="es">Para el año que viene habré graduado.</td></tr>
+        </table>
+        <div class="tip-box"><strong>Palabra clave del Future Perfect:</strong> <code>BY + tiempo futuro</code> → "by Friday", "by 2030", "by the time he comes"</div>
+      </div>
+    </div>
+
+    <div id="pd4" class="pattern-detail">
+      <div class="detail-header">
+        <span class="detail-badge badge-orange">Patrón 4 — Perfect Progressive</span>
+        <span style="font-size:13px;color:var(--text-muted)">Patrón 3 + Patrón 2 fusionados</span>
+      </div>
+      <div class="idea-box">En español: <em>llevaba hablando / llevo hablando / llevaré hablando</em>. Palabras clave: <strong>FOR</strong> (duración) y <strong>SINCE</strong> (desde cuándo).</div>
+      <div class="tense-tabs">
+        <div class="tense-tab past active" onclick="showTense('p4','past',this)">Pasado</div>
+        <div class="tense-tab present" onclick="showTense('p4','present',this)">Presente</div>
+        <div class="tense-tab future" onclick="showTense('p4','future',this)">Futuro</div>
+      </div>
+      <div id="p4-past" class="tense-content visible">
+        <div class="formula-display">
+          <div><div class="formula-label">Variable</div><div class="formula-part formula-var">had</div></div>
+          <div class="formula-sep">+</div>
+          <div><div class="formula-label">Fija</div><div class="formula-part formula-fixed">been</div></div>
+          <div class="formula-sep">+</div>
+          <div><div class="formula-label">Fija</div><div class="formula-part formula-fixed">V-ing</div></div>
+        </div>
+        <table class="examples-table">
+          <tr><th>Inglés</th><th>Español</th></tr>
+          <tr><td class="en">I had been working for 3 hrs when she called.</td><td class="es">Llevaba 3 horas trabajando cuando llamó.</td></tr>
+          <tr><td class="en">She had been crying all night.</td><td class="es">Había estado llorando toda la noche.</td></tr>
+        </table>
+      </div>
+      <div id="p4-present" class="tense-content">
+        <div class="formula-display">
+          <div><div class="formula-label">Variable</div><div class="formula-part formula-var">have / has</div></div>
+          <div class="formula-sep">+</div>
+          <div><div class="formula-label">Fija</div><div class="formula-part formula-fixed">been</div></div>
+          <div class="formula-sep">+</div>
+          <div><div class="formula-label">Fija</div><div class="formula-part formula-fixed">V-ing</div></div>
+        </div>
+        <table class="examples-table">
+          <tr><th>Inglés</th><th>Español</th></tr>
+          <tr><td class="en">I have been working for 3 hours.</td><td class="es">Llevo 3 horas trabajando.</td></tr>
+          <tr><td class="en">She has been crying since noon.</td><td class="es">Lleva llorando desde el mediodía.</td></tr>
+        </table>
+      </div>
+      <div id="p4-future" class="tense-content">
+        <div class="formula-display">
+          <div><div class="formula-label">Variable</div><div class="formula-part formula-var">will have</div></div>
+          <div class="formula-sep">+</div>
+          <div><div class="formula-label">Fija</div><div class="formula-part formula-fixed">been</div></div>
+          <div class="formula-sep">+</div>
+          <div><div class="formula-label">Fija</div><div class="formula-part formula-fixed">V-ing</div></div>
+        </div>
+        <table class="examples-table">
+          <tr><th>Inglés</th><th>Español</th></tr>
+          <tr><td class="en">By June I will have been working here for a year.</td><td class="es">Para junio llevaré un año trabajando aquí.</td></tr>
+          <tr><td class="en">He will have been studying for 6 hours.</td><td class="es">Llevará 6 horas estudiando.</td></tr>
+        </table>
+      </div>
+      <div class="tip-box"><strong>Truco visual:</strong> Si ves <code>been + -ing</code>, estás en Patrón 4. Solo mira qué 'have' hay antes: had / have/has / will have.</div>
+    </div>
+
+    <!-- MASTER TABLE -->
+    <hr class="divider">
+    <div class="section-title">Los 12 tiempos de un vistazo</div>
+    <div class="section-subtitle">Mismo sujeto (she) · mismo verbo (work) · 12 formas</div>
+    <div class="master-table-wrap">
+      <table class="master-table">
+        <tr><th>Patrón</th><th>Tiempo verbal</th><th>Fórmula</th><th>Ejemplo</th></tr>
+        <tr><td class="pat-label" style="color:var(--accent)">Simple</td><td>Simple Past</td><td><code>V-ed / V2</code></td><td class="en">She worked.</td></tr>
+        <tr><td class="pat-label" style="color:var(--accent)">Simple</td><td>Simple Present</td><td><code>V base (+s)</code></td><td class="en">She works.</td></tr>
+        <tr><td class="pat-label" style="color:var(--accent)">Simple</td><td>Simple Future</td><td><code>will + V</code></td><td class="en">She will work.</td></tr>
+        <tr><td class="pat-label" style="color:var(--accent2)">Progressive</td><td>Past Progressive</td><td><code>was/were + V-ing</code></td><td class="en">She was working.</td></tr>
+        <tr><td class="pat-label" style="color:var(--accent2)">Progressive</td><td>Present Progressive</td><td><code>am/is/are + V-ing</code></td><td class="en">She is working.</td></tr>
+        <tr><td class="pat-label" style="color:var(--accent2)">Progressive</td><td>Future Progressive</td><td><code>will be + V-ing</code></td><td class="en">She will be working.</td></tr>
+        <tr><td class="pat-label" style="color:var(--accent3)">Perfect</td><td>Past Perfect</td><td><code>had + V3</code></td><td class="en">She had worked.</td></tr>
+        <tr><td class="pat-label" style="color:var(--accent3)">Perfect</td><td>Present Perfect</td><td><code>have/has + V3</code></td><td class="en">She has worked.</td></tr>
+        <tr><td class="pat-label" style="color:var(--accent3)">Perfect</td><td>Future Perfect</td><td><code>will have + V3</code></td><td class="en">She will have worked.</td></tr>
+        <tr><td class="pat-label" style="color:var(--accent4)">Perf.+Prog.</td><td>Past Perf. Progressive</td><td><code>had been + V-ing</code></td><td class="en">She had been working.</td></tr>
+        <tr><td class="pat-label" style="color:var(--accent4)">Perf.+Prog.</td><td>Pres. Perf. Progressive</td><td><code>have/has been + V-ing</code></td><td class="en">She has been working.</td></tr>
+        <tr><td class="pat-label" style="color:var(--accent4)">Perf.+Prog.</td><td>Fut. Perf. Progressive</td><td><code>will have been + V-ing</code></td><td class="en">She will have been working.</td></tr>
+      </table>
+    </div>
+
+    <!-- EXERCISES VT -->
+    <hr class="divider">
+    <div class="exercises-title">Ejercicios — Verb Tenses</div>
+    <div class="exercises-sub">Selecciona la respuesta correcta. Puedes revelar la respuesta si la necesitas.</div>
+
+    <div class="score-bar">
+      <span class="score-label">Puntuación:</span>
+      <span class="score-val" id="vt-score">0 / 5</span>
+      <button class="reset-btn" onclick="resetSection('vt')">Reiniciar</button>
+    </div>
+
+    <div id="vt-exercises">
+      <!-- Ex 1 -->
+      <div class="exercise-card" id="vt-ex1">
+        <div class="exercise-num">Ejercicio 1</div>
+        <div class="exercise-sentence">When I arrived at the party, most people <span class="exercise-blank">___</span> (already / leave).</div>
+        <div class="exercise-hint">Hay dos eventos en el pasado. "Arrived" es el más reciente. "Leave" ocurrió ANTES. → Patrón 3 en pasado.</div>
+        <div class="mc-options">
+          <div class="mc-option" onclick="checkMC(this,'vt',1,false)"><div class="mc-letter">A</div>were already leaving</div>
+          <div class="mc-option" onclick="checkMC(this,'vt',1,true)"><div class="mc-letter">B</div>had already left</div>
+          <div class="mc-option" onclick="checkMC(this,'vt',1,false)"><div class="mc-letter">C</div>have already left</div>
+          <div class="mc-option" onclick="checkMC(this,'vt',1,false)"><div class="mc-letter">D</div>already left</div>
+        </div>
+      </div>
+      <!-- Ex 2 -->
+      <div class="exercise-card" id="vt-ex2">
+        <div class="exercise-num">Ejercicio 2</div>
+        <div class="exercise-sentence">Look at her! She <span class="exercise-blank">___</span> (cry). Her eyes are red.</div>
+        <div class="exercise-hint">Los ojos rojos son el efecto visible AHORA de una acción que duró un tiempo. → Patrón 4 en presente.</div>
+        <div class="mc-options">
+          <div class="mc-option" onclick="checkMC(this,'vt',2,false)"><div class="mc-letter">A</div>is crying</div>
+          <div class="mc-option" onclick="checkMC(this,'vt',2,false)"><div class="mc-letter">B</div>had been crying</div>
+          <div class="mc-option" onclick="checkMC(this,'vt',2,true)"><div class="mc-letter">C</div>has been crying</div>
+          <div class="mc-option" onclick="checkMC(this,'vt',2,false)"><div class="mc-letter">D</div>was crying</div>
+        </div>
+      </div>
+      <!-- Ex 3 -->
+      <div class="exercise-card" id="vt-ex3">
+        <div class="exercise-num">Ejercicio 3</div>
+        <div class="exercise-sentence">She <span class="exercise-blank">___</span> (study) when the power went out.</div>
+        <div class="exercise-hint">Dos eventos en el pasado. Uno interrumpió al otro. La acción estaba EN PROGRESO. → Patrón 2 en pasado.</div>
+        <div class="mc-options">
+          <div class="mc-option" onclick="checkMC(this,'vt',3,false)"><div class="mc-letter">A</div>studied</div>
+          <div class="mc-option" onclick="checkMC(this,'vt',3,true)"><div class="mc-letter">B</div>was studying</div>
+          <div class="mc-option" onclick="checkMC(this,'vt',3,false)"><div class="mc-letter">C</div>has studied</div>
+          <div class="mc-option" onclick="checkMC(this,'vt',3,false)"><div class="mc-letter">D</div>had studied</div>
+        </div>
+      </div>
+      <!-- Ex 4 -->
+      <div class="exercise-card" id="vt-ex4">
+        <div class="exercise-num">Ejercicio 4</div>
+        <div class="exercise-sentence">By the time you read this letter, I <span class="exercise-blank">___</span> (leave).</div>
+        <div class="exercise-hint">"By the time" señala un punto futuro. La acción se completará ANTES de ese punto. → Patrón 3 en futuro.</div>
+        <div class="mc-options">
+          <div class="mc-option" onclick="checkMC(this,'vt',4,false)"><div class="mc-letter">A</div>will be leaving</div>
+          <div class="mc-option" onclick="checkMC(this,'vt',4,false)"><div class="mc-letter">B</div>have left</div>
+          <div class="mc-option" onclick="checkMC(this,'vt',4,true)"><div class="mc-letter">C</div>will have left</div>
+          <div class="mc-option" onclick="checkMC(this,'vt',4,false)"><div class="mc-letter">D</div>will leave</div>
+        </div>
+      </div>
+      <!-- Ex 5 -->
+      <div class="exercise-card" id="vt-ex5">
+        <div class="exercise-num">Ejercicio 5</div>
+        <div class="exercise-sentence">By next March, they <span class="exercise-blank">___</span> (live) in this city for 20 years.</div>
+        <div class="exercise-hint">"By next March" = punto futuro. "20 years" = duración continua. → Patrón 4 en futuro.</div>
+        <div class="mc-options">
+          <div class="mc-option" onclick="checkMC(this,'vt',5,false)"><div class="mc-letter">A</div>will have lived</div>
+          <div class="mc-option" onclick="checkMC(this,'vt',5,false)"><div class="mc-letter">B</div>have been living</div>
+          <div class="mc-option" onclick="checkMC(this,'vt',5,true)"><div class="mc-letter">C</div>will have been living</div>
+          <div class="mc-option" onclick="checkMC(this,'vt',5,false)"><div class="mc-letter">D</div>will be living</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!--  SECTION 2 — SENTENCE TYPES                    -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="sentence-types" class="section">
+  <div class="hero">
+    <div class="hero-badge" style="border-color:#3fb95066;background:#3fb95022;color:var(--accent2)">Part 2</div>
+    <h1>Grammatical <span style="color:var(--accent2)">Sentences</span></h1>
+    <p>4 tipos de oración. Solo se diferencian en cuántas cláusulas tienen y de qué tipo.</p>
+  </div>
+  <div class="content">
+
+    <div class="idea-box" style="border-left-color:var(--accent2)">
+      <strong>¿Qué es una cláusula?</strong> Un grupo de palabras con sujeto + verbo.<br>
+      <strong>Independiente:</strong> tiene sentido sola. <em>"She cried." ✅</em><br>
+      <strong>Dependiente:</strong> NO tiene sentido sola. <em>"Because she was sad" ❌ ¿Y qué pasó?</em>
+    </div>
+
+    <div class="section-title">Los 4 Tipos</div>
+    <div class="section-subtitle">Haz clic en un tipo para ver su estructura y ejemplos</div>
+
+    <div class="type-cards">
+      <div class="type-card t1" onclick="showType(1)">
+        <div class="type-num">Tipo 1</div>
+        <div class="type-name">SIMPLE</div>
+        <div class="type-clauses">1 cláusula independiente</div>
+      </div>
+      <div class="type-card t2" onclick="showType(2)">
+        <div class="type-num">Tipo 2</div>
+        <div class="type-name">COMPOUND</div>
+        <div class="type-clauses">2+ independientes · and/but/so…</div>
+      </div>
+      <div class="type-card t3" onclick="showType(3)">
+        <div class="type-num">Tipo 3</div>
+        <div class="type-name">COMPLEX</div>
+        <div class="type-clauses">1 indep. + 1 dep. · because/when…</div>
+      </div>
+      <div class="type-card t4" onclick="showType(4)">
+        <div class="type-num">Tipo 4</div>
+        <div class="type-name">COMPOUND-COMPLEX</div>
+        <div class="type-clauses">2+ indep. + 1+ dep. · ambos</div>
+      </div>
+    </div>
+
+    <!-- TYPE DETAILS -->
+    <div id="td1" class="type-detail">
+      <div class="detail-header"><span class="detail-badge badge-blue">Tipo 1 — Simple Sentence</span></div>
+      <div class="idea-box">Una sola idea completa. Una sola cláusula independiente. Sin conectores.</div>
+      <div class="anatomy-box">
+        <div class="anatomy-row">
+          <span class="clause-box clause-ind">Cláusula Independiente</span>
+        </div>
+        <div style="font-size:13px;color:var(--text-muted);margin-top:6px"><em>"The cat slept."</em> — sujeto (The cat) + verbo (slept). Completo.</div>
+        <div style="font-size:13px;color:var(--text-muted);margin-top:4px">OJO: puede tener sujeto compuesto y seguir siendo Simple: <em>"Tom and Ana eat and laugh."</em></div>
+      </div>
+      <table class="examples-table">
+        <tr><th>Inglés</th><th>Español</th></tr>
+        <tr><td class="en">The dog barked loudly.</td><td class="es">El perro ladró fuertemente.</td></tr>
+        <tr><td class="en">Maria and Juan study every night.</td><td class="es">María y Juan estudian cada noche.</td></tr>
+        <tr><td class="en">I woke up, showered, and left.</td><td class="es">Me desperté, me duché y me fui.</td></tr>
+      </table>
+      <div class="tip-box"><strong>Truco:</strong> Si puedes poner punto y ya tiene sentido completo, sin "because", sin "and", sin "but" — es Simple.</div>
+    </div>
+
+    <div id="td2" class="type-detail">
+      <div class="detail-header"><span class="detail-badge badge-green">Tipo 2 — Compound Sentence</span></div>
+      <div class="idea-box">Dos oraciones simples unidas por un coordinante (FANBOYS). Las dos partes son iguales en peso.</div>
+      <div class="anatomy-box">
+        <div class="anatomy-row">
+          <span class="clause-box clause-ind">Cláusula Independiente</span>
+          <span class="clause-conn">but / and / so…</span>
+          <span class="clause-box clause-ind">Cláusula Independiente</span>
+        </div>
+        <div style="font-size:13px;color:var(--text-muted);margin-top:6px"><em>"She studied" + ", but" + "she failed."</em></div>
+      </div>
+      <div style="margin-bottom:1rem">
+        <div style="font-size:13px;color:var(--text-muted);margin-bottom:6px;font-weight:600">FANBOYS — los 7 coordinantes:</div>
+        <div class="connectors-wrap">
+          <span class="connector-pill">For</span><span class="connector-pill">And</span><span class="connector-pill">Nor</span>
+          <span class="connector-pill">But</span><span class="connector-pill">Or</span><span class="connector-pill">Yet</span><span class="connector-pill">So</span>
+          <span class="connector-pill">; (punto y coma)</span>
+        </div>
+      </div>
+      <table class="examples-table">
+        <tr><th>Inglés</th><th>Español</th></tr>
+        <tr><td class="en">I was tired, but I finished the work.</td><td class="es">Estaba cansado, pero terminé el trabajo.</td></tr>
+        <tr><td class="en">She didn't eat, so she felt weak.</td><td class="es">No comió, así que se sintió débil.</td></tr>
+        <tr><td class="en">He studied hard; he passed the exam.</td><td class="es">Estudió duro; pasó el examen.</td></tr>
+      </table>
+      <div class="tip-box"><strong>Truco:</strong> Pon un punto en lugar del conector. Si las DOS partes siguen teniendo sentido → es Compound.</div>
+    </div>
+
+    <div id="td3" class="type-detail">
+      <div class="detail-header"><span class="detail-badge badge-purple">Tipo 3 — Complex Sentence</span></div>
+      <div class="idea-box">Una idea principal + una idea que depende de ella. La cláusula dependiente usa una subordinante (because, when, if…).</div>
+      <div class="anatomy-box">
+        <div class="anatomy-row">
+          <span class="clause-box clause-ind">Independiente</span>
+          <span class="clause-conn">because / when…</span>
+          <span class="clause-box clause-dep">Dependiente</span>
+        </div>
+        <div style="font-size:13px;color:var(--text-muted);margin-top:6px">O al revés (con coma): <em>"Because she lost her keys, she cried."</em></div>
+        <div style="font-size:12px;color:var(--accent5);margin-top:4px">REGLA: Si la dependiente va PRIMERO → se pone coma. Si va DESPUÉS → NO.</div>
+      </div>
+      <div style="margin-bottom:1rem">
+        <div style="font-size:13px;color:var(--text-muted);margin-bottom:6px;font-weight:600">Subordinating Conjunctions más comunes:</div>
+        <div class="connectors-wrap">
+          <span class="connector-pill">because</span><span class="connector-pill">since</span><span class="connector-pill">when</span>
+          <span class="connector-pill">while</span><span class="connector-pill">after</span><span class="connector-pill">before</span>
+          <span class="connector-pill">until</span><span class="connector-pill">if</span><span class="connector-pill">unless</span>
+          <span class="connector-pill">although</span><span class="connector-pill">even though</span><span class="connector-pill">whereas</span>
+        </div>
+      </div>
+      <table class="examples-table">
+        <tr><th>Inglés</th><th>Español</th></tr>
+        <tr><td class="en">She left early because she was tired.</td><td class="es">Se fue temprano porque estaba cansada.</td></tr>
+        <tr><td class="en">Although it rained, we went out.</td><td class="es">Aunque llovió, salimos.</td></tr>
+        <tr><td class="en">Unless you study, you will fail.</td><td class="es">A menos que estudies, reprobarás.</td></tr>
+      </table>
+      <div class="tip-box"><strong>Truco:</strong> Busca una subordinante. La parte con la subordinante = cláusula dependiente. La otra = independiente.</div>
+    </div>
+
+    <div id="td4" class="type-detail">
+      <div class="detail-header"><span class="detail-badge badge-orange">Tipo 4 — Compound-Complex</span></div>
+      <div class="idea-box">La fusión: dos cláusulas independientes + al menos una dependiente. Tiene los ingredientes del Compound Y del Complex.</div>
+      <div class="anatomy-box">
+        <div class="anatomy-row" style="flex-wrap:wrap;gap:6px">
+          <span class="clause-box clause-dep">Dependiente</span>
+          <span style="font-size:12px;color:var(--text-dim)">,</span>
+          <span class="clause-box clause-ind">Independiente</span>
+          <span class="clause-conn">and</span>
+          <span class="clause-box clause-ind">Independiente</span>
+        </div>
+        <div style="font-size:13px;color:var(--text-muted);margin-top:6px"><em>"Although I love coffee, I drank tea, and I ate a croissant."</em></div>
+        <div style="font-size:12px;color:var(--text-dim);margin-top:4px">MÍNIMO: 2 cláusulas independientes + 1 dependiente.</div>
+      </div>
+      <table class="examples-table">
+        <tr><th>Inglés</th><th>Español</th></tr>
+        <tr><td class="en">Although I was tired, I finished the project, and my boss was pleased.</td><td class="es">Aunque estaba cansado, terminé el proyecto y mi jefe quedó contento.</td></tr>
+        <tr><td class="en">She wanted to help, but she couldn't because she was sick.</td><td class="es">Quería ayudar, pero no pudo porque estaba enferma.</td></tr>
+      </table>
+      <div class="tip-box"><strong>Truco:</strong> Si ves TANTO un coordinante (but/and/so) COMO una subordinante (because/when/if) → es Compound-Complex.</div>
+    </div>
+
+    <!-- EXERCISES ST -->
+    <hr class="divider">
+    <div class="exercises-title">Ejercicios — Sentence Types</div>
+    <div class="exercises-sub">Identifica el tipo de oración. Selecciona tu respuesta.</div>
+
+    <div class="score-bar">
+      <span class="score-label">Puntuación:</span>
+      <span class="score-val" id="st-score">0 / 5</span>
+      <button class="reset-btn" onclick="resetSection('st')">Reiniciar</button>
+    </div>
+
+    <div id="st-exercises">
+      <div class="exercise-card" id="st-ex1">
+        <div class="exercise-num">Ejercicio 1</div>
+        <div class="exercise-sentence">"She sings beautifully."</div>
+        <div class="exercise-hint">Cuenta las cláusulas. ¿Cuántas partes con sujeto + verbo hay?</div>
+        <div class="mc-options">
+          <div class="mc-option" onclick="checkMC(this,'st',1,true)"><div class="mc-letter">A</div>Simple</div>
+          <div class="mc-option" onclick="checkMC(this,'st',1,false)"><div class="mc-letter">B</div>Compound</div>
+          <div class="mc-option" onclick="checkMC(this,'st',1,false)"><div class="mc-letter">C</div>Complex</div>
+          <div class="mc-option" onclick="checkMC(this,'st',1,false)"><div class="mc-letter">D</div>Compound-Complex</div>
+        </div>
+      </div>
+      <div class="exercise-card" id="st-ex2">
+        <div class="exercise-num">Ejercicio 2</div>
+        <div class="exercise-sentence">"I stayed home because it was raining."</div>
+        <div class="exercise-hint">¿Hay una subordinante? ¿Qué parte no tiene sentido sola?</div>
+        <div class="mc-options">
+          <div class="mc-option" onclick="checkMC(this,'st',2,false)"><div class="mc-letter">A</div>Simple</div>
+          <div class="mc-option" onclick="checkMC(this,'st',2,false)"><div class="mc-letter">B</div>Compound</div>
+          <div class="mc-option" onclick="checkMC(this,'st',2,true)"><div class="mc-letter">C</div>Complex</div>
+          <div class="mc-option" onclick="checkMC(this,'st',2,false)"><div class="mc-letter">D</div>Compound-Complex</div>
+        </div>
+      </div>
+      <div class="exercise-card" id="st-ex3">
+        <div class="exercise-num">Ejercicio 3</div>
+        <div class="exercise-sentence">"He works hard, so he earns well."</div>
+        <div class="exercise-hint">¿Hay un coordinante FANBOYS? ¿Las dos partes tienen sentido solas?</div>
+        <div class="mc-options">
+          <div class="mc-option" onclick="checkMC(this,'st',3,false)"><div class="mc-letter">A</div>Simple</div>
+          <div class="mc-option" onclick="checkMC(this,'st',3,true)"><div class="mc-letter">B</div>Compound</div>
+          <div class="mc-option" onclick="checkMC(this,'st',3,false)"><div class="mc-letter">C</div>Complex</div>
+          <div class="mc-option" onclick="checkMC(this,'st',3,false)"><div class="mc-letter">D</div>Compound-Complex</div>
+        </div>
+      </div>
+      <div class="exercise-card" id="st-ex4">
+        <div class="exercise-num">Ejercicio 4</div>
+        <div class="exercise-sentence">"When she arrived, the music stopped, and everyone looked at her."</div>
+        <div class="exercise-hint">¿Hay subordinante Y coordinante? ¿Cuántas cláusulas independientes?</div>
+        <div class="mc-options">
+          <div class="mc-option" onclick="checkMC(this,'st',4,false)"><div class="mc-letter">A</div>Simple</div>
+          <div class="mc-option" onclick="checkMC(this,'st',4,false)"><div class="mc-letter">B</div>Compound</div>
+          <div class="mc-option" onclick="checkMC(this,'st',4,false)"><div class="mc-letter">C</div>Complex</div>
+          <div class="mc-option" onclick="checkMC(this,'st',4,true)"><div class="mc-letter">D</div>Compound-Complex</div>
+        </div>
+      </div>
+      <div class="exercise-card" id="st-ex5">
+        <div class="exercise-num">Ejercicio 5</div>
+        <div class="exercise-sentence">"He was nervous because it was his first day, and everyone noticed it."</div>
+        <div class="exercise-hint">¿Hay 'because' (subordinante) y 'and' (coordinante) en la misma oración?</div>
+        <div class="mc-options">
+          <div class="mc-option" onclick="checkMC(this,'st',5,false)"><div class="mc-letter">A</div>Simple</div>
+          <div class="mc-option" onclick="checkMC(this,'st',5,false)"><div class="mc-letter">B</div>Compound</div>
+          <div class="mc-option" onclick="checkMC(this,'st',5,false)"><div class="mc-letter">C</div>Complex</div>
+          <div class="mc-option" onclick="checkMC(this,'st',5,true)"><div class="mc-letter">D</div>Compound-Complex</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!--  SECTION 3 — COMPLEX SENTENCE STRUCTURE        -->
+<!-- ══════════════════════════════════════════════ -->
+<div id="complex-sentences" class="section">
+  <div class="hero">
+    <div class="hero-badge" style="border-color:#a371f766;background:#a371f722;color:var(--accent3)">Part 3</div>
+    <h1>Complex <span style="color:var(--accent3)">Structure</span></h1>
+    <p>La fórmula completa para construir oraciones avanzadas. 7 componentes, todos opcionales excepto el sujeto y el verbo.</p>
+  </div>
+  <div class="content">
+
+    <div class="idea-box" style="border-left-color:var(--accent3)">
+      <strong>La fórmula maestra:</strong><br>
+      <span style="color:var(--accent4)">Adv. de tiempo</span> · <span style="color:var(--accent)">Sujeto</span> · <span style="color:var(--accent2)">Verbo</span> · <span style="color:var(--accent5)">Objeto directo</span> · <span style="color:var(--accent3)">Objeto indirecto</span> · <span style="color:var(--accent6)">Adv. de manera</span> · <span style="color:var(--accent4)">Adv. de lugar</span>
+    </div>
+
+    <div class="section-title">Los 7 Componentes</div>
+    <div class="section-subtitle">Haz clic en cada componente para ver su definición y ejemplos</div>
+
+    <div class="builder-diagram">
+      <div class="builder-part builder-color-1" onclick="showPart(1)">
+        <div class="bp-label">Opcional</div>
+        <div class="bp-name">Adv. de Tiempo</div>
+        <div class="bp-hint">¿Cuándo?</div>
+      </div>
+      <div style="display:flex;align-items:center;color:var(--text-dim);font-size:18px;flex-shrink:0">+</div>
+      <div class="builder-part builder-color-2" onclick="showPart(2)">
+        <div class="bp-label">Esencial</div>
+        <div class="bp-name">Sujeto</div>
+        <div class="bp-hint">¿Quién?</div>
+      </div>
+      <div style="display:flex;align-items:center;color:var(--text-dim);font-size:18px;flex-shrink:0">+</div>
+      <div class="builder-part builder-color-3" onclick="showPart(3)">
+        <div class="bp-label">Esencial</div>
+        <div class="bp-name">Verbo</div>
+        <div class="bp-hint">¿Qué hace?</div>
+      </div>
+      <div style="display:flex;align-items:center;color:var(--text-dim);font-size:18px;flex-shrink:0">+</div>
+      <div class="builder-part builder-color-4" onclick="showPart(4)">
+        <div class="bp-label">Opcional</div>
+        <div class="bp-name">Obj. Directo</div>
+        <div class="bp-hint">¿Qué objeto?</div>
+      </div>
+      <div style="display:flex;align-items:center;color:var(--text-dim);font-size:18px;flex-shrink:0">+</div>
+      <div class="builder-part builder-color-5" onclick="showPart(5)">
+        <div class="bp-label">Opcional</div>
+        <div class="bp-name">Obj. Indirecto</div>
+        <div class="bp-hint">¿A/para quién?</div>
+      </div>
+      <div style="display:flex;align-items:center;color:var(--text-dim);font-size:18px;flex-shrink:0">+</div>
+      <div class="builder-part builder-color-6" onclick="showPart(6)">
+        <div class="bp-label">Opcional</div>
+        <div class="bp-name">Adv. de Manera</div>
+        <div class="bp-hint">¿Cómo?</div>
+      </div>
+      <div style="display:flex;align-items:center;color:var(--text-dim);font-size:18px;flex-shrink:0">+</div>
+      <div class="builder-part builder-color-7" onclick="showPart(7)">
+        <div class="bp-label">Opcional</div>
+        <div class="bp-name">Adv. de Lugar</div>
+        <div class="bp-hint">¿Dónde?</div>
+      </div>
+    </div>
+
+    <!-- PART DETAILS -->
+    <div id="part-detail" class="part-detail-box">
+      <div class="part-detail-title" id="pd-title"></div>
+      <div class="part-detail-def" id="pd-def"></div>
+      <div class="part-detail-ex" id="pd-ex"></div>
+    </div>
+
+    <!-- SENTENCE EXAMPLES BUILT -->
+    <div class="section-title" style="margin-bottom:0.4rem">Oraciones construidas con la fórmula</div>
+    <div class="section-subtitle">Cada color corresponde a un componente de la fórmula</div>
+
+    <div class="built-sentence-display">
+      <span class="sentence-highlight sh-time">Yesterday evening</span>,
+      <span class="sentence-highlight sh-subj">the dedicated student</span>
+      <span class="sentence-highlight sh-verb">gave</span>
+      <span class="sentence-highlight sh-dobj">an excellent presentation</span>
+      <span class="sentence-highlight sh-iobj">to her classmates</span>
+      <span class="sentence-highlight sh-manner">confidently</span>
+      <span class="sentence-highlight sh-place">in the classroom</span>.
+    </div>
+
+    <div class="built-sentence-display">
+      <span class="sentence-highlight sh-time">Every morning</span>,
+      <span class="sentence-highlight sh-subj">my hardworking brother</span>
+      <span class="sentence-highlight sh-verb">sends</span>
+      <span class="sentence-highlight sh-dobj">important emails</span>
+      <span class="sentence-highlight sh-iobj">to his boss</span>
+      <span class="sentence-highlight sh-manner">carefully</span>
+      <span class="sentence-highlight sh-place">at home</span>.
+    </div>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:2rem;font-size:12px">
+      <span class="sentence-highlight sh-time">Adv. Tiempo</span>
+      <span class="sentence-highlight sh-subj">Sujeto</span>
+      <span class="sentence-highlight sh-verb">Verbo</span>
+      <span class="sentence-highlight sh-dobj">Obj. Directo</span>
+      <span class="sentence-highlight sh-iobj">Obj. Indirecto</span>
+      <span class="sentence-highlight sh-manner">Adv. Manera</span>
+      <span class="sentence-highlight sh-place">Adv. Lugar</span>
+    </div>
+
+    <!-- ARTICLE + ADJ NOTE -->
+    <div class="idea-box" style="border-left-color:var(--accent4);margin-bottom:2rem">
+      <strong style="color:var(--accent4)">¿Cómo expandir el Sujeto y el Objeto?</strong><br>
+      Usa la fórmula: <code style="background:var(--surface2);padding:2px 8px;border-radius:4px;font-family:monospace">(Art. + Adj.) + Noun</code><br><br>
+      Artículos: <strong>a / an / the</strong> — Adjetivos califican al sustantivo.<br>
+      <em>→ "a <strong>brilliant</strong> student" · "the <strong>complex</strong> assignment" · "an <strong>honest</strong> answer"</em>
+    </div>
+
+    <!-- EXERCISES CS -->
+    <hr class="divider">
+    <div class="exercises-title">Ejercicios — Complex Structure</div>
+    <div class="exercises-sub">Identifica qué componente de la fórmula corresponde a cada parte resaltada.</div>
+
+    <div class="score-bar">
+      <span class="score-label">Puntuación:</span>
+      <span class="score-val" id="cs-score">0 / 5</span>
+      <button class="reset-btn" onclick="resetSection('cs')">Reiniciar</button>
+    </div>
+
+    <div id="cs-exercises">
+      <!-- CS Ex 1 -->
+      <div class="exercise-card" id="cs-ex1">
+        <div class="exercise-num">Ejercicio 1</div>
+        <div class="exercise-sentence">
+          "Last night, <span style="color:var(--accent3);font-weight:600;text-decoration:underline">Maria</span> cooked a delicious meal for her family quietly at home."
+        </div>
+        <div class="exercise-hint">¿Qué función tiene "Maria" en la oración?</div>
+        <div class="mc-options">
+          <div class="mc-option" onclick="checkMC(this,'cs',1,false)"><div class="mc-letter">A</div>Adverbio de tiempo</div>
+          <div class="mc-option" onclick="checkMC(this,'cs',1,true)"><div class="mc-letter">B</div>Sujeto</div>
+          <div class="mc-option" onclick="checkMC(this,'cs',1,false)"><div class="mc-letter">C</div>Objeto directo</div>
+          <div class="mc-option" onclick="checkMC(this,'cs',1,false)"><div class="mc-letter">D</div>Adverbio de manera</div>
+        </div>
+      </div>
+      <!-- CS Ex 2 -->
+      <div class="exercise-card" id="cs-ex2">
+        <div class="exercise-num">Ejercicio 2</div>
+        <div class="exercise-sentence">
+          "Every morning, the smart student reads <span style="color:var(--accent5);font-weight:600;text-decoration:underline">an interesting book</span> to his sister carefully in the library."
+        </div>
+        <div class="exercise-hint">¿Qué recibe directamente la acción del verbo "reads"?</div>
+        <div class="mc-options">
+          <div class="mc-option" onclick="checkMC(this,'cs',2,false)"><div class="mc-letter">A</div>Sujeto</div>
+          <div class="mc-option" onclick="checkMC(this,'cs',2,false)"><div class="mc-letter">B</div>Objeto indirecto</div>
+          <div class="mc-option" onclick="checkMC(this,'cs',2,true)"><div class="mc-letter">C</div>Objeto directo</div>
+          <div class="mc-option" onclick="checkMC(this,'cs',2,false)"><div class="mc-letter">D</div>Adverbio de lugar</div>
+        </div>
+      </div>
+      <!-- CS Ex 3 -->
+      <div class="exercise-card" id="cs-ex3">
+        <div class="exercise-num">Ejercicio 3</div>
+        <div class="exercise-sentence">
+          "<span style="color:var(--accent4);font-weight:600;text-decoration:underline">Last Friday</span>, the dedicated teacher explained the lesson to the students slowly in the classroom."
+        </div>
+        <div class="exercise-hint">¿Cuándo ocurrió la acción?</div>
+        <div class="mc-options">
+          <div class="mc-option" onclick="checkMC(this,'cs',3,true)"><div class="mc-letter">A</div>Adverbio de tiempo</div>
+          <div class="mc-option" onclick="checkMC(this,'cs',3,false)"><div class="mc-letter">B</div>Sujeto</div>
+          <div class="mc-option" onclick="checkMC(this,'cs',3,false)"><div class="mc-letter">C</div>Adverbio de lugar</div>
+          <div class="mc-option" onclick="checkMC(this,'cs',3,false)"><div class="mc-letter">D</div>Adverbio de manera</div>
+        </div>
+      </div>
+      <!-- CS Ex 4 -->
+      <div class="exercise-card" id="cs-ex4">
+        <div class="exercise-num">Ejercicio 4</div>
+        <div class="exercise-sentence">
+          "Yesterday, my older brother sent a long message to his best friend <span style="color:var(--accent6);font-weight:600;text-decoration:underline">quickly</span> at school."
+        </div>
+        <div class="exercise-hint">¿Cómo se realizó la acción?</div>
+        <div class="mc-options">
+          <div class="mc-option" onclick="checkMC(this,'cs',4,false)"><div class="mc-letter">A</div>Adverbio de tiempo</div>
+          <div class="mc-option" onclick="checkMC(this,'cs',4,false)"><div class="mc-letter">B</div>Objeto indirecto</div>
+          <div class="mc-option" onclick="checkMC(this,'cs',4,false)"><div class="mc-letter">C</div>Adverbio de lugar</div>
+          <div class="mc-option" onclick="checkMC(this,'cs',4,true)"><div class="mc-letter">D</div>Adverbio de manera</div>
+        </div>
+      </div>
+      <!-- CS Ex 5 -->
+      <div class="exercise-card" id="cs-ex5">
+        <div class="exercise-num">Ejercicio 5</div>
+        <div class="exercise-sentence">
+          "Last semester, the new professor gave an important assignment <span style="color:var(--accent3);font-weight:600;text-decoration:underline">to the 12th-grade students</span> patiently in the auditorium."
+        </div>
+        <div class="exercise-hint">¿A quién va dirigida la acción del verbo? Busca la preposición "to".</div>
+        <div class="mc-options">
+          <div class="mc-option" onclick="checkMC(this,'cs',5,false)"><div class="mc-letter">A</div>Objeto directo</div>
+          <div class="mc-option" onclick="checkMC(this,'cs',5,true)"><div class="mc-letter">B</div>Objeto indirecto</div>
+          <div class="mc-option" onclick="checkMC(this,'cs',5,false)"><div class="mc-letter">C</div>Adverbio de lugar</div>
+          <div class="mc-option" onclick="checkMC(this,'cs',5,false)"><div class="mc-letter">D</div>Sujeto</div>
+        </div>
+      </div>
+
+      <!-- BONUS: Reveal your own -->
+      <div class="exercise-card" id="cs-ex6">
+        <div class="exercise-num">Ejercicio 6 — Construye una oración</div>
+        <div class="exercise-sentence">Usa la fórmula completa para construir tu propia oración. ¿Puedes incluir los 7 componentes?</div>
+        <div class="exercise-hint">
+          <strong>Fórmula:</strong> (Adv. tiempo) + (Art.+Adj.) Sujeto + Verbo + (Art.+Adj.) Obj. Directo + (to/for/with) Obj. Indirecto + (cómo) Adv. Manera + (dónde) Adv. Lugar
+        </div>
+        <button class="reveal-btn" onclick="revealAnswer('cs-ans6')">Ver ejemplo</button>
+        <div id="cs-ans6" class="answer-reveal">
+          <div class="answer-label">Ejemplo</div>
+          <div class="answer-text">"Last night, the hardworking student explained the complex topic to her confused classmates patiently in the quiet library."</div>
+          <div class="answer-reason">
+            <span class="sentence-highlight sh-time">Last night</span> = Adv. tiempo ·
+            <span class="sentence-highlight sh-subj">the hardworking student</span> = Sujeto ·
+            <span class="sentence-highlight sh-verb">explained</span> = Verbo ·
+            <span class="sentence-highlight sh-dobj">the complex topic</span> = Obj. directo ·
+            <span class="sentence-highlight sh-iobj">to her confused classmates</span> = Obj. indirecto ·
+            <span class="sentence-highlight sh-manner">patiently</span> = Adv. manera ·
+            <span class="sentence-highlight sh-place">in the quiet library</span> = Adv. lugar
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>English Grammar Guide · 12vo Grado · Todos los derechos de estudio reservados</footer>
+
+<script>
+// ── NAVIGATION ──
+function switchSection(id, tab) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  tab.classList.add('active');
+}
+
+// ── PATTERN CARDS ──
+function showPattern(n) {
+  document.querySelectorAll('.pattern-detail').forEach(d => d.classList.remove('visible'));
+  document.querySelectorAll('.pattern-card').forEach(c => c.classList.remove('active'));
+  document.getElementById('pd'+n).classList.add('visible');
+  document.querySelectorAll('.pattern-card')[n-1].classList.add('active');
+}
+
+// ── TENSE TABS ──
+function showTense(pat, tense, el) {
+  const detail = document.getElementById('pd'+pat.replace('p',''));
+  detail.querySelectorAll('.tense-tab').forEach(t => t.classList.remove('active'));
+  detail.querySelectorAll('.tense-content').forEach(c => c.classList.remove('visible'));
+  el.classList.add('active');
+  document.getElementById(pat+'-'+tense).classList.add('visible');
+}
+
+// ── TYPE CARDS ──
+function showType(n) {
+  document.querySelectorAll('.type-detail').forEach(d => d.classList.remove('visible'));
+  document.querySelectorAll('.type-card').forEach(c => c.classList.remove('active'));
+  document.getElementById('td'+n).classList.add('visible');
+  document.querySelectorAll('.type-card')[n-1].classList.add('active');
+}
+
+// ── PART DETAILS ──
+const partData = [
+  null,
+  { title:'Adverbio de Tiempo — ¿Cuándo?', def:'Indica CUÁNDO ocurre la acción. Va al inicio de la oración (con coma) o al final. Puede ser una palabra o una frase.', ex:'Last night · Every morning · In 2020 · Before the exam · Yesterday evening' },
+  { title:'Sujeto — ¿Quién realiza la acción?', def:'La persona, animal o cosa que realiza la acción. Puede expandirse con artículo + adjetivo + sustantivo.', ex:'She · The hardworking student · My brilliant classmate · An honest teacher' },
+  { title:'Verbo — ¿Qué hace?', def:'La acción o estado. Aquí aplicas los 12 tiempos verbales. Es el núcleo de la oración — sin verbo, no hay oración.', ex:'explained · is working · had given · will have studied · teaches' },
+  { title:'Objeto Directo — ¿Qué objeto recibe la acción?', def:'Recibe directamente la acción del verbo. Responde a "¿qué?" o "¿a qué?". También puede expandirse con artículo + adjetivo.', ex:'a difficult assignment · the interesting book · an important message · her homework' },
+  { title:'Objeto Indirecto — ¿A/para quién?', def:'Indica a QUIÉN o PARA QUIÉN se realiza la acción. Siempre lleva preposición: to / for / with.', ex:'to her classmates · for his parents · with the teacher · to the whole class' },
+  { title:'Adverbio de Manera — ¿Cómo?', def:'Describe CÓMO se realiza la acción. Generalmente es un adverbio terminado en -ly. Va después del objeto.', ex:'carefully · quickly · patiently · confidently · slowly · enthusiastically' },
+  { title:'Adverbio de Lugar — ¿Dónde?', def:'Indica DÓNDE ocurre la acción. Va al final de la oración. Generalmente es una frase preposicional.', ex:'in the classroom · at home · at school · in the library · on the stage' },
+];
+
+function showPart(n) {
+  const box = document.getElementById('part-detail');
+  const d = partData[n];
+  document.getElementById('pd-title').textContent = d.title;
+  document.getElementById('pd-def').textContent = d.def;
+  document.getElementById('pd-ex').textContent = d.ex;
+  box.classList.add('visible');
+  document.querySelectorAll('.builder-part').forEach((p,i) => {
+    p.classList.toggle('active-part', i === n-1);
+  });
+}
+
+// ── SCORES ──
+const scores = { vt: 0, st: 0, cs: 0 };
+const answered = { vt: new Set(), st: new Set(), cs: new Set() };
+const totals = { vt: 5, st: 5, cs: 5 };
+
+function checkMC(el, section, num, isCorrect) {
+  if (answered[section].has(num)) return;
+  answered[section].add(num);
+
+  const siblings = el.parentElement.querySelectorAll('.mc-option');
+  siblings.forEach(s => s.classList.add('revealed'));
+  el.classList.add(isCorrect ? 'correct' : 'wrong');
+
+  if (isCorrect) {
+    scores[section]++;
+    if (!isCorrect) {}
+  } else {
+    siblings.forEach(s => {
+      if (!s.classList.contains('wrong')) s.classList.add('correct');
+    });
+  }
+  updateScore(section);
+}
+
+function updateScore(section) {
+  const el = document.getElementById(section+'-score');
+  el.textContent = scores[section] + ' / ' + answered[section].size;
+  if (answered[section].size === totals[section]) {
+    el.style.color = scores[section] >= 4 ? 'var(--accent2)' : scores[section] >= 3 ? 'var(--accent4)' : 'var(--accent5)';
+  }
+}
+
+function resetSection(section) {
+  scores[section] = 0;
+  answered[section].clear();
+  document.getElementById(section+'-score').textContent = '0 / 5';
+  document.getElementById(section+'-score').style.color = 'var(--accent2)';
+  const container = document.getElementById(section+'-exercises');
+  container.querySelectorAll('.mc-option').forEach(o => {
+    o.classList.remove('correct','wrong','revealed');
+  });
+  container.querySelectorAll('.answer-reveal').forEach(a => a.classList.remove('visible'));
+}
+
+function revealAnswer(id) {
+  document.getElementById(id).classList.add('visible');
+}
+</script>
+</body>
+</html>
